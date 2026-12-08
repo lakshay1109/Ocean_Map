@@ -1,9 +1,6 @@
-import { defineConfig, loadEnv } from 'vite';
+import { defineConfig } from 'vite';
 
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), 'VITE_');
-  return {
-    // Relative asset URLs work on repository-scoped GitHub Pages paths.
-    base: env.VITE_BASE_PATH || './',
-  };
+export default defineConfig({
+  // GitHub Pages project site for the repository named "Ocean _Map".
+  base: '/Ocean%20_Map/',
 });

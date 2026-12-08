@@ -28,7 +28,6 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          VITE_BASE_PATH: ./
           VITE_DATA_MODE: ${{ vars.VITE_DATA_MODE }}
           VITE_MAPTILER_KEY: ${{ vars.VITE_MAPTILER_KEY }}
           VITE_DETECTION_GEOJSON_URL: ${{ vars.VITE_DETECTION_GEOJSON_URL }}

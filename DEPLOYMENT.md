@@ -10,7 +10,7 @@ The workflow in `.github/workflows/pages.yml` deploys the static Vite build from
 4. The Pages workflow installs the lockfile dependencies, runs `npm run build`, uploads `dist`, and deploys it.
 5. Check the job's deployment URL and test the live map, browser console, attribution, responsive layout, and no-credentials fallback.
 
-Vite uses relative asset URLs (`base: './'`), so repository scoped URLs such as `https://USERNAME.github.io/global-ocean-oil-monitor/` work without hardcoding the GitHub repository name. Set `VITE_BASE_PATH=/repository-name/` only when a host requires an explicit absolute base.
+Vite is configured with `base: '/Ocean%20_Map/'`. Built assets are served below `https://USERNAME.github.io/Ocean%20_Map/`. If the repository name changes, update the base in `vite.config.js` and rebuild.
 
 ## Service configuration
 
