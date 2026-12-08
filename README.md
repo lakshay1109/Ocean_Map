@@ -90,7 +90,7 @@ npm run verify:dist
 npm run preview
 ```
 
-The production output is `dist/`. `vite.config.js` sets `base: '/Ocean%20_Map/'` for this GitHub Pages project site. Vite prefixes built JS, CSS, and imported assets with this path. Change the config if you rename the repository or deploy at a different path.
+The production output is `dist/`. `vite.config.js` sets `base: '/Ocean_Map/'` for the configured GitHub Pages project site at `lakshay1109/Ocean_Map`. Vite prefixes built JS, CSS, and imported assets with this path. Change the config if you rename the repository or deploy at a different path.
 
 ## API and service configuration
 
@@ -131,7 +131,7 @@ The included GitHub Actions workflow builds and deploys `dist/` on pushes to `ma
 1. Create an empty GitHub repository, for example `global-ocean-oil-monitor`.
 2. In the project folder, run `git init -b main`, `git add .`, `git commit -m "Build BlueWatch ocean monitoring prototype"`, then `git remote add origin https://github.com/USERNAME/global-ocean-oil-monitor.git` and `git push -u origin main`. Never commit `.env`.
 3. In GitHub, open **Settings → Pages** and choose **GitHub Actions** as the deployment source.
-4. `.github/workflows/pages.yml` runs `npm ci`, `npm run build`, uploads `dist/`, and deploys it. The configured asset base supports `https://USERNAME.github.io/Ocean%20_Map/`.
+4. `.github/workflows/pages.yml` runs `npm ci`, `npm run build`, uploads `dist/`, and deploys it. The configured asset base supports `https://lakshay1109.github.io/Ocean_Map/`.
 5. If configuring public service URLs, add them as GitHub repository **Variables** with the required `VITE_*` names. They become public browser configuration. Keep private service credentials in your proxy host.
 6. Wait for the Actions deployment, open the URL shown in the Pages environment, and check the map, attribution, mobile layout, layer messages, and console.
 

@@ -6,12 +6,12 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const indexPath = path.join(dist, 'index.html');
-const base = '/Ocean%20_Map/';
+const base = '/Ocean_Map/';
 
 assert.ok(existsSync(indexPath), 'dist/index.html must exist');
 const html = readFileSync(indexPath, 'utf8');
 assert.match(html, /id="app"/, 'application mount root is missing');
-assert.doesNotMatch(html, /(?:src|href)="\/src\/(?:main|style|index)\.(?:js|jsx|css)"/, 'production HTML references source files');
+assert.doesNotMatch(html, /(?:src|href)="(?:\.\/|\/)src\/(?:main|style|index)\.(?:js|jsx|css)"/, 'production HTML references source files');
 
 const references = [...html.matchAll(/(?:src|href)="([^"]+)"/g)]
   .map((match) => match[1])

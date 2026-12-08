@@ -10,7 +10,7 @@ The workflow in `.github/workflows/pages.yml` deploys the static Vite build from
 4. The Pages workflow installs the lockfile dependencies, runs `npm run build`, uploads `dist`, and deploys it.
 5. Check the job's deployment URL and test the live map, browser console, attribution, responsive layout, and no-credentials fallback.
 
-Vite is configured with `base: '/Ocean%20_Map/'`. Built assets are served below `https://USERNAME.github.io/Ocean%20_Map/`. If the repository name changes, update the base in `vite.config.js` and rebuild.
+Vite is configured with `base: '/Ocean_Map/'`. Built assets are served below `https://lakshay1109.github.io/Ocean_Map/`. If the repository name changes, update the base in `vite.config.js` and rebuild.
 
 ## Service configuration
 
