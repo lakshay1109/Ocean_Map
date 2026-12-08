@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071b26" />
+    <meta name="description" content="Global Ocean Oil Slick Intelligence: a scientifically transparent, satellite-context Web GIS investigation prototype." />
+    <title>BlueWatch | Global Ocean Oil Slick Intelligence</title>
+    <link rel="preconnect" href="https://tile.openstreetmap.org" />
+    <link rel="preconnect" href="https://gibs.earthdata.nasa.gov" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="BlueWatch home"><span class="brand-mark">◉</span><span>BLUE<span class="brand-light">WATCH</span><small>GLOBAL OCEAN OIL SLICK INTELLIGENCE</small></span></a>
+        <div class="top-status"><span class="live-dot"></span><span id="monitor-status">PROTOTYPE | NO LIVE FEED</span><span class="status-divider"></span><time id="clock"></time></div>
+        <button class="icon-button" id="help-button" aria-label="About this prototype" title="About">?</button>
+      </header>
+      <main class="workspace">
+        <section class="map-shell" aria-label="Global ocean map">
+          <div id="map" role="application" aria-label="Interactive ocean map"></div>
+          <div class="map-headline"><span class="eyebrow">SITUATIONAL AWARENESS</span><h1>Ocean monitoring</h1><p>Satellite context · Global view</p></div>
+          <div class="map-tools">
+            <select id="ocean-select" aria-label="Navigate to an ocean">
+              <option value="global">All five oceans</option>
+              <option value="pacific">Pacific Ocean</option>
+              <option value="atlantic">Atlantic Ocean</option>
+              <option value="indian">Indian Ocean</option>
+              <option value="arctic">Arctic Ocean</option>
+              <option value="southern">Southern Ocean</option>
+            </select>
+            <input id="geo-search" type="search" placeholder="Latitude, longitude" aria-label="Search coordinates" />
+            <button id="geo-search-button" title="Go to place or coordinates">⌕</button>
+            <button id="zoom-world" title="Return to global view">◎ <span>Global view</span></button>
+            <button id="locate" title="Center on your location">⌖</button>
+          </div>
+          <div class="map-legend"><span class="legend-title">MAP KEY</span><span><i class="legend-swatch context"></i>Satellite context</span><span><i class="legend-swatch mpa"></i>Marine protected areas</span><span><i class="legend-swatch potential"></i>Potential slick / unverified</span><span><i class="legend-swatch lookalike"></i>Natural lookalike</span></div>
+          <div class="scale-note" id="map-note">Imagery: NASA GIBS · daily composite</div>
+          <div class="map-loading" id="map-loading"><span class="spinner"></span>Loading map layers…</div>
+        </section>
+        <aside class="side-panel">
+          <div class="panel-scroll">
+            <section class="panel-section intro-section">
+              <div class="section-kicker"><span>INVESTIGATION DESK</span><span class="pill pill-muted">PROTOTYPE</span></div>
+              <h2>Detection review</h2>
+              <p class="subtle">Review remotely sensed anomalies alongside environmental context.</p>
+            </section>
+            <section class="panel-section filter-section">
+              <div class="section-title"><h3>Observation window</h3><button class="text-button" id="reset-filters">Reset</button></div>
+              <label class="field-label" for="data-mode">Observation source</label>
+              <select class="select-input" id="data-mode">
+                <option value="live">Configured observation feed</option>
+                <option value="demo">Synthetic demo fixtures</option>
+              </select>
+              <div id="dataset-status" class="dataset-status" role="status">No observation feed connected. No detections shown.</div>
+              <label class="field-label" for="classification-filter">Classification</label><select class="select-input" id="classification-filter"><option value="all">All review categories</option><option value="potential_oil_slick">Potential slick</option><option value="unverified_observation">Unverified</option><option value="reviewed_observation">Reviewed</option><option value="natural_lookalike">Natural lookalike</option><option value="inconclusive_observation">Inconclusive</option></select>
+              <label class="field-label" for="date-from">From</label><input id="date-from" type="date" />
+              <label class="field-label" for="date-to">To</label><input id="date-to" type="date" />
+              <p class="field-hint">Dates filter connected observations and Sentinel-1 only when its proxy supports WMS TIME. NASA context uses the latest published composite.</p>
+            </section>
+            <section class="panel-section layers-section">
+              <div class="section-title"><h3>Map layers</h3><button class="text-button" id="layer-reset">Reset</button></div>
+              <label class="field-label" for="base-select">Base map</label>
+              <select class="select-input" id="base-select"><option value="osm">OpenStreetMap (no key)</option><option value="maptiler" disabled>MapTiler satellite (no key configured)</option></select>
+              <label class="layer-row"><span class="layer-icon icon-radar">OIL</span><span class="layer-copy"><b>Potential slick observations</b><small>Configured feed or synthetic demo</small></span><input type="checkbox" id="layer-detections" checked /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-sat">▧</span><span class="layer-copy"><b>NASA satellite context</b><small>VIIRS true color · daily</small></span><input type="checkbox" id="layer-nasa" checked /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-radar">⌁</span><span class="layer-copy"><b>Sentinel-1 SAR imagery</b><small id="sar-source-label">Secure WMS proxy not configured</small></span><input type="checkbox" id="layer-sar" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-radar">▱</span><span class="layer-copy"><b>Sentinel-1 footprints</b><small id="footprint-source-label">Catalog proxy not configured</small></span><input type="checkbox" id="layer-footprints" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-mpa">◇</span><span class="layer-copy"><b>Marine protected areas</b><small id="mpa-source-label">Protected Planet proxy not configured</small></span><input type="checkbox" id="layer-mpa" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-mpa">⌂</span><span class="layer-copy"><b>Coastlines</b><small id="coast-source-label">Visible in base map · overlay optional</small></span><input type="checkbox" id="layer-coast" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-sat">↝</span><span class="layer-copy"><b>Shipping & vessel context</b><small id="shipping-source-label">Licensed feed not configured</small></span><input type="checkbox" id="layer-shipping" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-radar">≈</span><span class="layer-copy"><b>Ocean currents</b><small id="current-source-label">Copernicus Marine proxy not configured</small></span><input type="checkbox" id="layer-currents" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-sat">°</span><span class="layer-copy"><b>Sea surface temperature</b><small id="sst-source-label">Documented service proxy not configured</small></span><input type="checkbox" id="layer-sst" /><i class="switch"></i></label>
+              <label class="layer-row"><span class="layer-icon icon-radar">⌁</span><span class="layer-copy"><b>Wind conditions</b><small id="wind-source-label">Documented service proxy not configured</small></span><input type="checkbox" id="layer-wind" /><i class="switch"></i></label>
+              <div class="layer-message" id="layer-message" role="status">Optional contextual services require documented, licensed proxy endpoints. No fabricated layers are shown.</div>
+            </section>
+            <section class="panel-section feed-section">
+              <div class="section-title"><h3>Potential slick feed</h3><span class="feed-indicator"><i></i><span id="feed-state">UNCONFIGURED</span></span></div>
+              <div class="empty-state" id="empty-state"><span class="empty-icon">⌁</span><b>No observation feed connected</b><p>This prototype has no verified global oil-slick detection feed. No detections are shown. SAR dark spots can also result from low wind, biogenic films, rain cells, or oceanographic conditions.</p></div>
+              <div class="observation-list" id="observation-list"></div>
+              <div class="stat-line" id="stat-line">No live observation statistics available.</div>
+              <div class="integrity-note"><span>i</span><span>Satellite-derived slick signatures are not definitive proof of petroleum pollution. Additional investigation and validation are required. Vessel proximity does not prove responsibility.</span></div>
+            </section>
+            <section class="panel-section investigation-section">
+              <div class="section-title"><h3>Selected observation</h3><span class="pill pill-muted" id="selected-status">NONE</span></div>
+              <div class="selection-empty" id="selection-empty">Select an observation feature to inspect its metadata, provenance, evidence, and uncertainty.</div>
+              <div class="observation-detail hidden" id="observation-detail"></div>
+              <button class="export-button" id="export-button">↓ <span>Export current view</span></button>
+            </section>
+            <section class="panel-section sources-section">
+              <div class="section-title"><h3>Data provenance</h3><button class="text-button" id="sources-toggle">Details +</button></div>
+              <div class="source-list" id="source-list">
+                <div class="source-row"><span class="source-bullet nasa"></span><span><b>NASA GIBS / VIIRS</b><small>Daily browse imagery · context only</small></span><a href="https://nasa-gibs.github.io/gibs-api-docs/" target="_blank" rel="noreferrer" aria-label="NASA GIBS documentation">↗</a></div>
+                <div class="source-row"><span class="source-bullet sar"></span><span><b>Copernicus Sentinel-1</b><small>Optional user-operated WMS proxy</small></span><a href="https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/S1GRD.html" target="_blank" rel="noreferrer" aria-label="Sentinel-1 data documentation">↗</a></div>
+                <div class="source-row"><span class="source-bullet mpa"></span><span><b>Protected Planet / WDPA</b><small>Optional user-operated GeoJSON proxy</small></span><a href="https://api.protectedplanet.net/documentation" target="_blank" rel="noreferrer" aria-label="Protected Planet API documentation">↗</a></div>
+                <div class="source-row"><span class="source-bullet base"></span><span><b>OpenStreetMap</b><small>Default base map; visible map attribution</small></span><a href="https://operations.osmfoundation.org/policies/tiles/" target="_blank" rel="noreferrer" aria-label="OpenStreetMap tile usage policy">open</a></div><div class="source-row"><span class="source-bullet base"></span><span><b>Optional MapTiler Satellite</b><small>Browser key; restrict domains</small></span><a href="https://docs.maptiler.com/cloud/api/maps/" target="_blank" rel="noreferrer" aria-label="MapTiler Maps API documentation">open</a></div><div class="source-row"><span class="source-bullet sar"></span><span><b>Copernicus Marine</b><small>Context proxy not connected</small></span><a href="https://marine.copernicus.eu/" target="_blank" rel="noreferrer" aria-label="Copernicus Marine">open</a></div>
+              </div>
+            </section>
+            <footer class="panel-footer">BLUEWATCH <span>·</span> RESEARCH PROTOTYPE <span>·</span> NOT AN OFFICIAL ALERT SYSTEM</footer>
+          </div>
+        </aside>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+      <dialog id="about-dialog"><button class="dialog-close" id="close-dialog" aria-label="Close">×</button><span class="eyebrow">ABOUT BLUEWATCH</span><h2>Transparent ocean monitoring</h2><p>BlueWatch is a sample investigation interface. It provides real NASA browse imagery as visual context and supports separately operated services for Sentinel-1 scenes and marine protected areas.</p><p>It does not run an oil-slick classifier or claim any event is an oil spill. Dark SAR signatures are ambiguous and need expert review, environmental context, and corroboration.</p><p>Sentinel-1 access uses a configured service proxy. Never expose OAuth secrets in a static frontend. Detection feeds must be independently validated and provide source, acquisition time, method, and uncertainty metadata.</p><button class="primary-button" id="dialog-done">Understood</button></dialog>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

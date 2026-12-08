@@ -1,0 +1,54 @@
+﻿name: Deploy BlueWatch to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          VITE_BASE_PATH: ./
+          VITE_DATA_MODE: ${{ vars.VITE_DATA_MODE }}
+          VITE_MAPTILER_KEY: ${{ vars.VITE_MAPTILER_KEY }}
+          VITE_DETECTION_GEOJSON_URL: ${{ vars.VITE_DETECTION_GEOJSON_URL }}
+          VITE_SENTINEL1_WMS_PROXY: ${{ vars.VITE_SENTINEL1_WMS_PROXY }}
+          VITE_SENTINEL1_FOOTPRINTS_URL: ${{ vars.VITE_SENTINEL1_FOOTPRINTS_URL }}
+          VITE_MPA_GEOJSON_PROXY: ${{ vars.VITE_MPA_GEOJSON_PROXY }}
+          VITE_COASTLINE_GEOJSON_PROXY: ${{ vars.VITE_COASTLINE_GEOJSON_PROXY }}
+          VITE_SHIPPING_GEOJSON_PROXY: ${{ vars.VITE_SHIPPING_GEOJSON_PROXY }}
+          VITE_CURRENTS_WMS_PROXY: ${{ vars.VITE_CURRENTS_WMS_PROXY }}
+          VITE_SST_WMS_PROXY: ${{ vars.VITE_SST_WMS_PROXY }}
+          VITE_WIND_WMS_PROXY: ${{ vars.VITE_WIND_WMS_PROXY }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
