@@ -86,6 +86,7 @@ Run validation tests and build:
 ```sh
 npm test
 npm run build
+npm run verify:dist
 npm run preview
 ```
 
@@ -138,4 +139,4 @@ For other static hosts, build with `npm run build` and publish `dist/` over HTTP
 
 ## Tests and limits
 
-`npm test` checks date validation, malformed calendar dates, GeoJSON geometry and coordinate ranges, missing metadata defaults, duplicate IDs, and honest empty-export metadata. Vite production build checks module resolution and bundling. External imagery and user proxies require live network access and provider credentials. No oil-slick detection algorithm or globally validated detection dataset is bundled.
+`npm test` checks date validation, malformed calendar dates, GeoJSON geometry and coordinate ranges, missing metadata defaults, duplicate IDs, and honest empty-export metadata. `npm run verify:dist` checks generated HTML, base-prefixed JS/CSS files, absence of raw source references, and Leaflet CSS. The Vite production build checks module resolution and bundling. External imagery and user proxies require live network access and provider credentials. No oil-slick detection algorithm or globally validated detection dataset is bundled.

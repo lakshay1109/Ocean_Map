@@ -39,6 +39,7 @@ jobs:
           VITE_CURRENTS_WMS_PROXY: ${{ vars.VITE_CURRENTS_WMS_PROXY }}
           VITE_SST_WMS_PROXY: ${{ vars.VITE_SST_WMS_PROXY }}
           VITE_WIND_WMS_PROXY: ${{ vars.VITE_WIND_WMS_PROXY }}
+      - run: npm run verify:dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
