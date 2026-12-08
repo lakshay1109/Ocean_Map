@@ -8,6 +8,8 @@
     <title>BlueWatch | Global Ocean Oil Slick Intelligence</title>
     <link rel="preconnect" href="https://tile.openstreetmap.org" />
     <link rel="preconnect" href="https://gibs.earthdata.nasa.gov" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
   </head>
   <body>
     <div id="app">
@@ -103,6 +105,7 @@
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <dialog id="about-dialog"><button class="dialog-close" id="close-dialog" aria-label="Close">×</button><span class="eyebrow">ABOUT BLUEWATCH</span><h2>Transparent ocean monitoring</h2><p>BlueWatch is a sample investigation interface. It provides real NASA browse imagery as visual context and supports separately operated services for Sentinel-1 scenes and marine protected areas.</p><p>It does not run an oil-slick classifier or claim any event is an oil spill. Dark SAR signatures are ambiguous and need expert review, environmental context, and corroboration.</p><p>Sentinel-1 access uses a configured service proxy. Never expose OAuth secrets in a static frontend. Detection feeds must be independently validated and provide source, acquisition time, method, and uncertainty metadata.</p><button class="primary-button" id="dialog-done">Understood</button></dialog>
     </div>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script type="module" src="./src/main.js"></script>
   </body>
 </html>

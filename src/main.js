@@ -1,10 +1,10 @@
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
-import './styles/main.css';
 import { CONFIG } from './data/config.js';
 import { loadObservationCollection } from './services/DetectionService.js';
 import { createBaseLayers, createMapTilerLayer, createNasaLayer, createWmsLayer, createGeoJsonLayer } from './services/MapLayers.js';
 import { makeEmptyExport, validateDateRange, validateFeatureCollection } from './utils/validation.js';
+
+const L = window.L;
+if (!L) throw new Error('Leaflet did not load. Check the Leaflet CDN connection and reload.');
 
 const $ = (id) => document.getElementById(id);
 const map = L.map('map', { minZoom: 2, maxZoom: 12, worldCopyJump: true }).setView([10, -25], 2);
